@@ -52,6 +52,7 @@ ARTIFACT="$(lock_get artifact file_name)"
 EXPECTED_SHA="$(lock_get artifact sha256)"
 EXPECTED_NEEDED="$(lock_get artifact needed)"
 CMAKE_FLAGS="$(lock_get build cmake_flags)"
+EXTRA_CFLAGS="$(lock_get build extra_compiler_flags)"
 TARGET="$(lock_get build target)"
 
 DEV=0
@@ -130,7 +131,7 @@ PY
   docker run --rm \
     -v "$SRC_DIR":/src:ro \
     -v "$OUT_DIR":/out ${PGO_MOUNT[@]+"${PGO_MOUNT[@]}"} \
-    -e CMAKE_FLAGS="$CMAKE_FLAGS" -e TARGET="$TARGET" -e ARTIFACT="$ARTIFACT" -e PGO_FLAGS="$PGO_FLAGS" -e LINK_MAP="${LINK_MAP:-0}" \
+    -e CMAKE_FLAGS="$CMAKE_FLAGS" -e TARGET="$TARGET" -e ARTIFACT="$ARTIFACT" -e PGO_FLAGS="$PGO_FLAGS" -e EXTRA_CFLAGS="$EXTRA_CFLAGS" -e LINK_MAP="${LINK_MAP:-0}" \
     "$IMAGE_REF" \
     bash -euc '
       git config --global --add safe.directory "*"
@@ -144,7 +145,7 @@ PY
       if [ "$LINK_MAP" = 1 ]; then MAP_FLAG="-Wl,-Map=/tmp/build/link.map"; fi
       if [ -d /pgo-in ]; then cp /pgo-in/*.gcda /tmp/pgo/; fi
       CC=$TC-gcc CXX=$TC-g++ \
-      CFLAGS="$UMRK_MLP1_PROFILE_CFLAGS $PGO_FLAGS" CXXFLAGS="$UMRK_MLP1_PROFILE_CXXFLAGS $PGO_FLAGS" \
+      CFLAGS="$UMRK_MLP1_PROFILE_CFLAGS $EXTRA_CFLAGS $PGO_FLAGS" CXXFLAGS="$UMRK_MLP1_PROFILE_CXXFLAGS $EXTRA_CFLAGS $PGO_FLAGS" \
       LDFLAGS="$UMRK_MLP1_PROFILE_LDFLAGS $PGO_FLAGS $MAP_FLAG" \
         cmake -S /tmp/src -B /tmp/build -G Ninja $CMAKE_FLAGS \
           -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
