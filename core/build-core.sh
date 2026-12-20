@@ -135,8 +135,8 @@ PY
     "$IMAGE_REF" \
     bash -euc '
       git config --global --add safe.directory "*"
-      . /opt/mlp1-toolchain/umrk/mlp1-build-flags.env
-      TC=/opt/mlp1-toolchain/bin/$CROSS_TRIPLE
+      . "$TOOLCHAIN_DIR/umrk/umrk-build-flags.env"
+      TC=$TOOLCHAIN_DIR/bin/$CROSS_TRIPLE
       # The bind mount is read-only and, from macOS, slow and case-insensitive;
       # build from a copy on the container filesystem.
       cp -a /src /tmp/src

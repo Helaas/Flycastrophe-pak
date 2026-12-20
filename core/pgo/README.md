@@ -19,12 +19,13 @@ After pointing the lock at a new commit:
    BUILD_DIR=$PWD/build/pgo-gen PGO=generate core/build-core.sh
    ```
 
-2. Play it on an MLP1 with Leaf. Flycastrophe's bench has the script
-   (`flycastrophe/bench/flycastrophe/pgo-train.sh` in Helaas/Flycastrophe): it runs the
-   instrumented core in Leaf's RetroArch on a set of savestates and attract demos, quits
-   RetroArch through its command port after each so the counters are written, and pulls
-   the `.gcda` files. Leave the bench games (Crazy Taxi, Sonic Adventure 2) out of training
-   so the bench measures the profile on games it hasn't seen.
+2. Play it on an MLP1 with Leaf on Xylem, over SSH. Flycastrophe's bench has the script
+   (`flycastrophe/bench/xylem/train.sh` in Helaas/Flycastrophe; `pgo-train.sh` next to it is the
+   older one for stock LoongOS over adb): it runs the instrumented core in Leaf's RetroArch on a
+   set of savestates and attract demos, quits RetroArch through its command port after each so the
+   counters are written, and pulls the `.gcda` files. Leave the bench scenes (Crazy Taxi, Sonic
+   Adventure 2, Sega Rally 2) out of training so the bench measures the profile on games it
+   hasn't seen.
 
 3. Build with it and bench it against the core it replaces:
 
